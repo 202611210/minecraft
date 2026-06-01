@@ -401,7 +401,8 @@ with tabs[0]:
             for c in range(GRID_SIZE):
                 cell = st.session_state.grid[r][c]
                 bg = BLOCKS[cell]["color"]
-                grid_html += f'<div class="block-cell" style="background:{bg};" title="({r},{c}) {BLOCKS[cell][\"name\"]}">{cell}</div>'
+                cell_name = BLOCKS[cell]["name"]
+                grid_html += f'<div class="block-cell" style="background:{bg};" title="({r},{c}) {cell_name}">{cell}</div>'
         grid_html += '</div>'
         st.markdown(grid_html, unsafe_allow_html=True)
 
